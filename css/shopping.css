@@ -1,0 +1,166 @@
+/* ==========================================================================
+   1. Base & Reset
+   ========================================================================== */
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  background: #F3F0E6;
+  color: #141414;
+  font: 16px/1.6 Montserrat, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   2. Tipografia & Elementos Globais
+   ========================================================================== */
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.1;
+}
+
+h3,
+article p {
+  margin: 0 0 8px;
+}
+
+em {
+  color: #FF9500;
+  font-style: normal;
+}
+
+small {
+  color: #8F3900;
+  font-weight: 800;
+}
+
+button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid #0a0a0a;
+  border-radius: 14px 3px 14px 3px;
+  background: none;
+  color: inherit;
+  font: 600 14px Montserrat, Arial, sans-serif;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   3. Layout & Seções Estruturais
+   ========================================================================== */
+.w {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+header,
+.hero,
+footer {
+  background: #0a0a0a;
+  color: #fff;
+}
+
+header .w {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+header img {
+  width: 44px;
+}
+
+.hero .w {
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 32px 0 24px;
+}
+
+footer {
+  padding: 32px 0;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   4. Grid & Cards (Articles)
+   ========================================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  padding-bottom: 64px;
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 22px;
+  background: #fff;
+  transition: translate 0.2s;
+}
+
+article:hover {
+  translate: 0 -4px;
+}
+
+article[hidden] {
+  display: none;
+}
+
+.ph {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #ECE8DC;
+  color: #55524A;
+}
+
+/* ==========================================================================
+   5. Estados & Componentes Flutuantes
+   ========================================================================== */
+[aria-pressed="true"],
+article button {
+  border-color: #FF9500;
+  background: #FF9500;
+  color: #111;
+}
+
+#st {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  max-width: 360px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0a0a0a;
+  color: #fff;
+}
+
+#st:empty {
+  display: none;
+}
